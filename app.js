@@ -88,11 +88,11 @@
 	}
 
 	function timeAgo(iso) {
-		if (!iso) return "Waiting sync";
+		if (!iso) return "waiting sync";
 		const d = new Date(iso);
-		if (Number.isNaN(d.getTime())) return "Live";
+		if (Number.isNaN(d.getTime())) return "live";
 		const diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
-		if (diffSec < 45) return "Just now";
+		if (diffSec < 45) return "just now";
 		if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
 		if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
 		return `${Math.floor(diffSec / 86400)}d ago`;
@@ -238,8 +238,7 @@
 				if (r.display_name) subParts.push(r.display_name);
 				if (r.platform)
 					subParts.push(
-						String(r.platform).charAt(0).toUpperCase() +
-							String(r.platform).slice(1),
+						(({youtube:"YouTube",yt:"YouTube",instagram:"Instagram",ig:"Instagram",tiktok:"TikTok",vimeo:"Vimeo",x:"X",twitter:"X"})[String(r.platform).toLowerCase()] || (String(r.platform).charAt(0).toUpperCase() + String(r.platform).slice(1))),
 					);
 				if (r.followers) subParts.push(`${fmtNum(r.followers)} followers`);
 
