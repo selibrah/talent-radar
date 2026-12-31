@@ -1,7 +1,8 @@
 (() => {
 	"use strict";
 
-	const PROD_API_BASE = "https://talent-radar-api.vercel.app";
+	const PROD_API_BASE =
+		"https://talent-radar-api.elibrahimi-soufiane.workers.dev";
 	const STORAGE_KEY = "tr_partner_key_v1";
 	const LANG_KEY = "tr_drop_lang_v1";
 
@@ -238,7 +239,18 @@
 				if (r.display_name) subParts.push(r.display_name);
 				if (r.platform)
 					subParts.push(
-						(({youtube:"YouTube",yt:"YouTube",instagram:"Instagram",ig:"Instagram",tiktok:"TikTok",vimeo:"Vimeo",x:"X",twitter:"X"})[String(r.platform).toLowerCase()] || (String(r.platform).charAt(0).toUpperCase() + String(r.platform).slice(1))),
+						{
+							youtube: "YouTube",
+							yt: "YouTube",
+							instagram: "Instagram",
+							ig: "Instagram",
+							tiktok: "TikTok",
+							vimeo: "Vimeo",
+							x: "X",
+							twitter: "X",
+						}[String(r.platform).toLowerCase()] ||
+							String(r.platform).charAt(0).toUpperCase() +
+								String(r.platform).slice(1),
 					);
 				if (r.followers) subParts.push(`${fmtNum(r.followers)} followers`);
 
