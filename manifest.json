@@ -1,0 +1,19 @@
+{
+	"name": "Talent Radar",
+	"short_name": "Talent Radar",
+	"description": "One-tap partner tracking and creator link drops.",
+	"start_url": "./",
+	"scope": "./",
+	"display": "standalone",
+	"orientation": "portrait",
+	"background_color": "#FAFAFB",
+	"theme_color": "#FAFAFB",
+	"icons": [
+		{
+			"src": "icon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any maskable"
+		}
+	]
+}
